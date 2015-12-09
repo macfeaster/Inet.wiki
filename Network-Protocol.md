@@ -48,7 +48,7 @@ For response codes, the code and data bytes consist entirely of zeroes. Only the
 
 CMD (1 byte)            |       Data (7 bytes)             
 ----------------------- | ---------------------------------
-push (code 70)          | Notifies the client that the coming message is not limited to 10 bytes but a full length string with new data
+broadcast (code 70)     | Notifies the client that the next message is not limited to 10 bytes but a full length string with new data
 invalid_cmd (code 80)   | The server received a command with unknown ID, or a series of uninterpretable bytes
 invalid_cc (code 81)    | The credit card number received was not found in the customer database
 invalid_scode (code 82) | The security code provided was invalid
