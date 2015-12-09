@@ -43,3 +43,18 @@ Response commands can be one of three types:
 * `70-79` = general commands
 * `80-99` = error response codes
 * `100-119` = success response codes
+
+For response codes, the code and data bytes consist entirely of zeroes. Only the Data field is used.
+
+CMD (1 byte)            |       Data (7 bytes)             
+----------------------- | ---------------------------------
+push (code 70)          | Notifies the client that the coming message is not limited to 10 bytes but a full length string with new data
+invalid_cmd (code 80)   | The server received a command with unknown ID, or a series of uninterpretable bytes
+invalid_cc (code 81)    | The credit card number received was not found in the customer database
+invalid_scode (code 82) | The security code provided was invalid
+insufficient (code 83)  | Insufficient funds in the account
+welcome (code 100)      | The user logged in successfully
+balance (code 101)      | Response containing the user’s account balance
+withdraw (code 102)     | Withdrawal successful, returns new account balance
+deposit (code 103)      | Deposit successful, returns new account balance
+stock (code 104)        | Returns stock market result
