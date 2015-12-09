@@ -23,3 +23,23 @@ All data packets are exactly 10 bytes, with two exceptions:
 		Code for using elevated commands, one-time use. This is supplied separately
 		to the user. 1 byte.
 
+# Available Commands
+
+## Request Commands
+
+CMD (1 byte)        |       Data (7 bytes)              | Code (1 byte) |   ID (1 byte)
+------------------- | --------------------------------- | ------------- | ----------------
+boot (code 0)       |       Not required                |       N/A     |       0
+login (code 1)      |       Card number (16 digits)     |       #Code#  |       #ID#
+logout (code 2)     |       Not required                |       N/A     |       #ID#
+balance (code 3)    |       Not required                |       N/A     |       #ID#
+withdraw (code 4)   |       Amount to withdraw          |       #Code#  |       #ID#
+deposit (code 5)    |       Amount to deposit           |       N/A     |       #ID#
+stock (code 6)      |       Not required                |       N/A     |       #ID#
+
+## Response Commands
+
+Response commands can be one of three types:
+* `70-79` = general commands
+* `80-99` = error response codes
+* `100-119` = success response codes
