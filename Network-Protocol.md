@@ -13,7 +13,7 @@ All data packets are exactly 10 bytes, with two exceptions:
 ### Explanation:
 
 	CMD:
-		1 byte, representing the command ID (0-255)
+		1 byte, representing the command ID (0-119)
 	Data:
 		Signed integer 64-bit, where the 8 most significant bits are discarded
 	#ID#:
