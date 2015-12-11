@@ -35,8 +35,7 @@ logout (code 2)     |       Not required                |       N/A     |       
 balance (code 3)    |       Not required                |       N/A     |       #ID#
 withdraw (code 4)   |       Amount to withdraw          |       #Code#  |       #ID#
 deposit (code 5)    |       Amount to deposit           |       N/A     |       #ID#
-stock (code 6)      |       Not required                |       N/A     |       #ID#
-get_id (code 7)     |       Not required                |       N/A     |       0
+get_id (code 6)     |       Not required                |       N/A     |       0
 
 Note: the get_id command must be sent after the boot command, to fetch a client identifier for signing.
 
@@ -60,4 +59,3 @@ welcome (code 100)      | The user logged in successfully
 balance (code 101)      | Response containing the user’s account balance
 withdraw (code 102)     | Withdrawal successful, returns new account balance
 deposit (code 103)      | Deposit successful, returns new account balance
-stock (code 104)        | Returns stock market result
