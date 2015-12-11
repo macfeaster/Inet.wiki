@@ -36,6 +36,9 @@ balance (code 3)    |       Not required                |       N/A     |       
 withdraw (code 4)   |       Amount to withdraw          |       #Code#  |       #ID#
 deposit (code 5)    |       Amount to deposit           |       N/A     |       #ID#
 stock (code 6)      |       Not required                |       N/A     |       #ID#
+get_id (code 7)     |       Not required                |       N/A     |       0
+
+Note: the get_id command must be sent after the boot command, to fetch a client identifier for signing.
 
 ## Response Commands
 
@@ -48,7 +51,7 @@ For response codes, the code and data bytes consist entirely of zeroes. Only the
 
 CMD (1 byte)            |       Data (7 bytes)             
 ----------------------- | ---------------------------------
-broadcast (code 70)     | Notifies the client that the next message is not limited to 10 bytes but a full length string with new data
+new_identifier (code 70)| Contains a new identifier for the client to use
 invalid_cmd (code 80)   | The server received a command with unknown ID, or a series of uninterpretable bytes
 invalid_cc (code 81)    | The credit card number received was not found in the customer database
 invalid_scode (code 82) | The security code provided was invalid
